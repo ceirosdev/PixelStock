@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+
+<HBox xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1"
+      alignment="CENTER_LEFT"
+      spacing="15"
+      styleClass="header">
+
+    <padding>
+        <Insets top="18" right="30" bottom="18" left="30"/>
+    </padding>
+
+    <Label text="Panel de gestión" styleClass="header-title"/>
+
+    <Region HBox.hgrow="ALWAYS"/>
+
+    <Label text="Sistema de inventario" styleClass="header-subtitle"/>
+
+</HBox>

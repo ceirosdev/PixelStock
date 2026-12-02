@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.ceirosdev.pixelstock.controlador.ProductosController"
+      styleClass="page-container">
+
+    <ScrollPane fitToWidth="true"
+                fitToHeight="false"
+                hbarPolicy="NEVER"
+                vbarPolicy="AS_NEEDED"
+                VBox.vgrow="ALWAYS">
+
+        <content>
+            <VBox spacing="18">
+
+                <padding>
+                    <Insets top="15.0"
+                            right="15.0"
+                            bottom="15.0"
+                            left="15.0"/>
+                </padding>
+
+                <VBox spacing="5">
+                    <Label text="Productos"
+                           styleClass="page-title"/>
+
+                    <Label text="Registra y administra los productos de PixelStock."/>
+                </VBox>
+
+                <VBox spacing="12">
+                    <Label text="Registrar nuevo producto"
+                           styleClass="section-title"/>
+
+                    <GridPane hgap="10" vgap="10">
+
+                        <Label text="Tipo de producto:"
+                               GridPane.rowIndex="0"
+                               GridPane.columnIndex="0"/>
+
+                        <ComboBox fx:id="comboTipoProducto"
+                                  promptText="Selecciona un tipo"
+                                  prefWidth="220"
+                                  GridPane.rowIndex="0"
+                                  GridPane.columnIndex="1"/>
+
+                        <Label text="SKU:"
+                               GridPane.rowIndex="1"
+                               GridPane.columnIndex="0"/>
+
+                        <TextField fx:id="campoSku"
+                                   promptText="Ej. VG-101"
+                                   GridPane.rowIndex="1"
+                                   GridPane.columnIndex="1"/>
+
+                        <Label text="Nombre:"
+                               GridPane.rowIndex="2"
+                               GridPane.columnIndex="0"/>
+
+                        <TextField fx:id="campoNombre"
+                                   promptText="Nombre del producto"
+                                   GridPane.rowIndex="2"
+                                   GridPane.columnIndex="1"/>
+
+                        <Label fx:id="etiquetaDatoEspecifico"
+                               text="Dato específico:"
+                               GridPane.rowIndex="3"
+                               GridPane.columnIndex="0"/>
+
+                        <TextField fx:id="campoDatoEspecifico"
+                                   promptText="Plataforma o compatibilidad"
+                                   GridPane.rowIndex="3"
+                                   GridPane.columnIndex="1"/>
+
+                        <Label text="Precio (€):"
+                               GridPane.rowIndex="4"
+                               GridPane.columnIndex="0"/>
+
+                        <TextField fx:id="campoPrecio"
+                                   promptText="Ej. 39,90"
+                                   GridPane.rowIndex="4"
+                                   GridPane.columnIndex="1"/>
+
+                        <Label text="Umbral de stock:"
+                               GridPane.rowIndex="5"
+                               GridPane.columnIndex="0"/>
+
+                        <TextField fx:id="campoUmbral"
+                                   promptText="Ej. 3"
+                                   GridPane.rowIndex="5"
+                                   GridPane.columnIndex="1"/>
+
+                    </GridPane>
+
+                    <HBox spacing="10">
+                        <Button text="Registrar producto"
+                                onAction="#registrarProducto"
+                                styleClass="button-primary"/>
+
+                        <Label fx:id="etiquetaMensaje"/>
+                    </HBox>
+                </VBox>
+
+            </VBox>
+        </content>
+
+    </ScrollPane>
+
+</VBox>

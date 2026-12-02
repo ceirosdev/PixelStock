@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1"
+      styleClass="page-container">
+
+    <ScrollPane fitToWidth="true"
+                fitToHeight="false"
+                hbarPolicy="NEVER"
+                vbarPolicy="AS_NEEDED"
+                VBox.vgrow="ALWAYS">
+
+        <content>
+            <VBox spacing="25">
+
+                <padding>
+                    <Insets top="15.0"
+                            right="15.0"
+                            bottom="15.0"
+                            left="15.0"/>
+                </padding>
+
+                <VBox spacing="5">
+                    <Label text="Panel principal"
+                           styleClass="page-title"/>
+
+                    <Label text="Bienvenido al sistema de gestión PixelStock"
+                           styleClass="page-subtitle"/>
+                </VBox>
+
+                <HBox spacing="15">
+
+                    <VBox spacing="10"
+                          HBox.hgrow="ALWAYS"
+                          styleClass="stat-card">
+                        <Label text="PRODUCTOS"
+                               styleClass="stat-label"/>
+                        <Label text="0"
+                               styleClass="stat-number"/>
+                        <Label text="Productos registrados"
+                               styleClass="stat-description"/>
+                    </VBox>
+
+                    <VBox spacing="10"
+                          HBox.hgrow="ALWAYS"
+                          styleClass="stat-card">
+                        <Label text="STOCK BAJO"
+                               styleClass="stat-label-warning"/>
+                        <Label text="0"
+                               styleClass="stat-number"/>
+                        <Label text="Productos por revisar"
+                               styleClass="stat-description"/>
+                    </VBox>
+
+                    <VBox spacing="10"
+                          HBox.hgrow="ALWAYS"
+                          styleClass="stat-card">
+                        <Label text="VENTAS"
+                               styleClass="stat-label-success"/>
+                        <Label text="0"
+                               styleClass="stat-number"/>
+                        <Label text="Tickets registrados"
+                               styleClass="stat-description"/>
+                    </VBox>
+
+                </HBox>
+
+                <VBox spacing="15"
+                      styleClass="activity-card">
+                    <Label text="Actividad reciente"
+                           styleClass="section-title"/>
+
+                    <Label text="Todavía no hay movimientos registrados."
+                           styleClass="stat-description"/>
+                </VBox>
+
+            </VBox>
+        </content>
+
+    </ScrollPane>
+
+</VBox>

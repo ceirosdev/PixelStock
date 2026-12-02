@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+
+<BorderPane xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.ceirosdev.pixelstock.controlador.PrincipalController"
+            stylesheets="@../css/estilos.css">
+
+    <top>
+        <fx:include source="componentes/header.fxml"/>
+    </top>
+
+    <left>
+        <fx:include source="componentes/sidebar.fxml"
+                    fx:id="sidebar"/>
+    </left>
+
+    <center>
+        <StackPane fx:id="contenedorPrincipal"/>
+    </center>
+
+</BorderPane>

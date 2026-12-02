@@ -1,0 +1,130 @@
+﻿.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #F4F6FA;
+}
+
+.sidebar {
+    -fx-background-color: #172033;
+    -fx-padding: 28 18 25 18;
+}
+
+.logo {
+    -fx-text-fill: white;
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+}
+
+.sidebar-subtitle {
+    -fx-text-fill: #8D9AB3;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.sidebar-footer {
+    -fx-text-fill: #8D9AB3;
+    -fx-font-size: 11px;
+}
+
+.nav-button,
+.nav-button-active {
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12;
+    -fx-background-radius: 6;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #D6DCE8;
+}
+
+.nav-button:hover {
+    -fx-background-color: #26334B;
+}
+
+.nav-button-active {
+    -fx-background-color: #2864DC;
+    -fx-text-fill: white;
+}
+
+.header {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #E5E9F0 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.header-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #172033;
+}
+
+.header-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7B8495;
+}
+
+.page {
+    -fx-background-color: #F4F6FA;
+}
+
+.page-title {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #172033;
+}
+
+.page-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #7B8495;
+}
+
+.stat-card,
+.activity-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 20;
+}
+
+.stat-label,
+.stat-label-warning,
+.stat-label-success {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.stat-label {
+    -fx-text-fill: #7B8495;
+}
+
+.stat-label-warning {
+    -fx-text-fill: #D97706;
+}
+
+.stat-label-success {
+    -fx-text-fill: #16865B;
+}
+
+.stat-number {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #172033;
+}
+
+.stat-description {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7B8495;
+}
+
+.section-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #172033;
+}
+
+/* Contenedor general de las páginas */
+.page-container {
+    -fx-padding: 0;
+    -fx-background-color: #F4F6FA;
+}
