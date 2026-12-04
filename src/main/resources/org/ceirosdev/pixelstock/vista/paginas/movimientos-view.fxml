@@ -1,14 +1,106 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/26"
       xmlns:fx="http://javafx.com/fxml/1"
-      spacing="15"
+      fx:controller="org.ceirosdev.pixelstock.controlador.MovimientosController"
       styleClass="page-container">
 
-    <Label text="Movimientos" styleClass="page-title"/>
-    <Label text="Consulta las entradas, salidas y devoluciones del almacén."/>
+    <ScrollPane fitToWidth="true"
+                fitToHeight="false"
+                hbarPolicy="NEVER"
+                vbarPolicy="AS_NEEDED"
+                VBox.vgrow="ALWAYS">
+
+        <content>
+            <VBox spacing="18">
+
+                <padding>
+                    <Insets top="15.0"
+                            right="15.0"
+                            bottom="15.0"
+                            left="15.0"/>
+                </padding>
+
+                <Label text="Movimientos"
+                       styleClass="page-title"/>
+
+                <Label text="Consulta las entradas, salidas y devoluciones del almacén."/>
+
+                <VBox spacing="12">
+
+                    <Label text="Buscar movimientos por producto"
+                           styleClass="section-title"/>
+
+                    <HBox spacing="10"
+                          alignment="CENTER_LEFT">
+
+                        <Label text="SKU:"/>
+
+                        <TextField fx:id="campoSku"
+                                   promptText="Ej. VG-101"
+                                   prefWidth="150"/>
+
+                        <Button text="Consultar"
+                                onAction="#consultarMovimientos"
+                                styleClass="button-primary"/>
+
+                    </HBox>
+
+                    <Label fx:id="etiquetaMensaje"
+                           wrapText="true"/>
+
+                </VBox>
+
+                <VBox spacing="12">
+
+                    <Label text="Historial de movimientos"
+                           styleClass="section-title"/>
+
+                    <TableView fx:id="tablaMovimientos"
+                               minHeight="280"
+                               prefHeight="350">
+
+                        <columns>
+
+                            <TableColumn fx:id="columnaFecha"
+                                         text="Fecha y hora"
+                                         prefWidth="170"/>
+
+                            <TableColumn fx:id="columnaTipo"
+                                         text="Tipo"
+                                         prefWidth="120"/>
+
+                            <TableColumn fx:id="columnaCantidad"
+                                         text="Unidades"
+                                         prefWidth="100"/>
+
+                            <TableColumn fx:id="columnaStockResultante"
+                                         text="Stock resultante"
+                                         prefWidth="140"/>
+
+                            <TableColumn fx:id="columnaTicket"
+                                         text="Ticket"
+                                         prefWidth="120"/>
+
+                        </columns>
+
+                    </TableView>
+
+                </VBox>
+
+            </VBox>
+        </content>
+
+    </ScrollPane>
 
 </VBox>

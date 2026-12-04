@@ -3,6 +3,8 @@ package org.ceirosdev.pixelstock.servicio;
 
 import org.ceirosdev.pixelstock.modelo.Tienda;
 import org.ceirosdev.pixelstock.modelo.producto.Producto;
+import org.ceirosdev.pixelstock.modelo.movimiento.Movimiento;
+import java.util.Locale;
 
 import java.util.List;
 
@@ -54,5 +56,20 @@ public class ServicioInventario {
    */
   public void reponerStock(String sku, int unidades) {
     tienda.reponerStock(sku, unidades);
+  }
+
+  public List<Movimiento> listarMovimientosPorSku(String sku) {
+    if (sku == null || sku.isBlank()) {
+      throw new IllegalArgumentException(
+          "Debes introducir un SKU."
+      );
+    }
+
+    String skuBuscado = sku.trim().toUpperCase(Locale.ROOT);
+
+    return tienda.getMovimientos().stream()
+        .filter(movimiento ->
+            movimiento.getSku().equalsIgnoreCase(skuBuscado))
+        .toList();
   }
 }

@@ -110,6 +110,74 @@
                 <Label fx:id="etiquetaMensaje"
                        wrapText="true"/>
 
+                <!-- CONSULTA DE TICKETS -->
+                <VBox spacing="12">
+                    <Label text="Consulta de tickets" styleClass="section-title"/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="campoNumeroTicket"
+                                   promptText="Número de ticket (ej. V0001)"
+                                   prefWidth="250"/>
+
+                        <Button text="Consultar"
+                                onAction="#consultarTicket"
+                                styleClass="button-primary"/>
+                    </HBox>
+
+                    <Label fx:id="etiquetaNumeroTicket"
+                           text="Ticket: —"
+                           styleClass="section-title"/>
+
+                    <TableView fx:id="tablaLineasTicket"
+                               minHeight="220"
+                               prefHeight="280">
+                        <columns>
+                            <TableColumn fx:id="columnaTicketSku"
+                                         text="SKU"
+                                         prefWidth="85"/>
+
+                            <TableColumn fx:id="columnaTicketNombre"
+                                         text="Producto"
+                                         prefWidth="180"/>
+
+                            <TableColumn fx:id="columnaTicketUnidades"
+                                         text="Unidades"
+                                         prefWidth="80"/>
+
+                            <TableColumn fx:id="columnaTicketDevueltas"
+                                         text="Devueltas"
+                                         prefWidth="85"/>
+
+                            <TableColumn fx:id="columnaTicketPrecio"
+                                         text="Precio"
+                                         prefWidth="110"/>
+
+                            <TableColumn fx:id="columnaTicketSubtotal"
+                                         text="Subtotal"
+                                         prefWidth="110"/>
+                        </columns>
+                    </TableView>
+
+                    <VBox spacing="8">
+                        <HBox spacing="10">
+                            <Label text="Total original:"/>
+                            <Label fx:id="etiquetaTotalOriginal" text="—"/>
+                        </HBox>
+
+                        <HBox spacing="10">
+                            <Label text="Total reembolsado:"/>
+                            <Label fx:id="etiquetaTotalReembolsado" text="—"/>
+                        </HBox>
+
+                        <HBox spacing="10">
+                            <Label text="Total neto:" styleClass="section-title"/>
+                            <Label fx:id="etiquetaTotalNeto"
+                                   text="—"
+                                   styleClass="section-title"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+
             </VBox>
         </content>
 

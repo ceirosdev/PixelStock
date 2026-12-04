@@ -12,6 +12,7 @@ import java.io.IOException;
 
 import org.ceirosdev.pixelstock.modelo.Tienda;
 import org.ceirosdev.pixelstock.servicio.ServicioInventario;
+import org.ceirosdev.pixelstock.controlador.DevolucionesController;
 import org.ceirosdev.pixelstock.controlador.InventarioController;
 import org.ceirosdev.pixelstock.controlador.ProductosController;
 import org.ceirosdev.pixelstock.controlador.VentasController;
@@ -107,20 +108,39 @@ public class PrincipalController {
       Parent vista = loader.load();
 
       // Conectar el servicio cuando abrimos Inventario.
-      if (nombreVista.equals("inventario-view.fxml")) {
+      switch (nombreVista) {
+        case "inventario-view.fxml" -> {
 
-        InventarioController controlador = loader.getController();
-        controlador.setServicioInventario(new ServicioInventario(tienda));
+          InventarioController controlador = loader.getController();
+          controlador.setServicioInventario(new ServicioInventario(tienda));
 
-      } else if (nombreVista.equals("productos-view.fxml")) {
+        }
+        case "productos-view.fxml" -> {
 
-        ProductosController controlador = loader.getController();
-        controlador.setServicioInventario(new ServicioInventario(tienda));
+          ProductosController controlador = loader.getController();
+          controlador.setServicioInventario(new ServicioInventario(tienda));
 
-      } else if (nombreVista.equals("ventas-view.fxml")) {
+        }
+        case "ventas-view.fxml" -> {
 
-        VentasController controlador = loader.getController();
-        controlador.setServicioVentas(new ServicioVentas(tienda));
+          VentasController controlador = loader.getController();
+          controlador.setServicioVentas(new ServicioVentas(tienda));
+
+        }
+        case "devoluciones-view.fxml" -> {
+
+          DevolucionesController controlador = loader.getController();
+          controlador.setServicioVentas(new ServicioVentas(tienda));
+        }
+        case "movimientos-view.fxml" -> {
+          MovimientosController controlador = loader.getController();
+          controlador.setServicioInventario(
+              new ServicioInventario(tienda)
+          );
+        }
+        default -> {
+          // Esta vista no necesita conectar ningún servicio.
+        }
       }
 
       contenedorPrincipal.getChildren().setAll(vista);

@@ -1,14 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/26"
       xmlns:fx="http://javafx.com/fxml/1"
-      spacing="15"
+      fx:controller="org.ceirosdev.pixelstock.controlador.DevolucionesController"
       styleClass="page-container">
 
-    <Label text="Devoluciones" styleClass="page-title"/>
-    <Label text="Consulta tickets y tramita devoluciones."/>
+    <ScrollPane fitToWidth="true"
+                fitToHeight="false"
+                hbarPolicy="NEVER"
+                vbarPolicy="AS_NEEDED"
+                VBox.vgrow="ALWAYS">
+
+        <content>
+            <VBox spacing="18">
+
+                <padding>
+                    <Insets top="15.0"
+                            right="15.0"
+                            bottom="15.0"
+                            left="15.0"/>
+                </padding>
+
+                <Label text="Devoluciones"
+                       styleClass="page-title"/>
+
+                <Label text="Registra devoluciones de productos asociados a un ticket de venta."/>
+
+                <VBox spacing="12">
+
+                    <Label text="Datos de la devolución"
+                           styleClass="section-title"/>
+
+                    <Label text="Número de ticket:"/>
+
+                    <TextField fx:id="campoNumeroTicket"
+                               promptText="Ej. V0001"
+                               maxWidth="350"/>
+
+                    <Label text="SKU del producto:"/>
+
+                    <TextField fx:id="campoSku"
+                               promptText="Ej. VG-101"
+                               maxWidth="350"/>
+
+                    <Label text="Unidades que se devuelven:"/>
+
+                    <TextField fx:id="campoUnidades"
+                               promptText="Ej. 1"
+                               maxWidth="150"/>
+
+                </VBox>
+
+                <VBox spacing="12">
+
+                    <Label text="Estado del producto"
+                           styleClass="section-title"/>
+
+                    <CheckBox fx:id="casillaPrecintado"
+                              text="El producto está precintado"/>
+
+                    <CheckBox fx:id="casillaSinUso"
+                              text="El producto está sin uso"/>
+
+                </VBox>
+
+                <VBox spacing="12">
+
+                    <Button text="Registrar devolución"
+                            onAction="#registrarDevolucion"
+                            styleClass="button-primary"/>
+
+                    <Label text="Importe del reembolso:"
+                           styleClass="section-title"/>
+
+                    <Label fx:id="etiquetaReembolso"
+                           text="0.00 €"
+                           styleClass="total-value"/>
+
+                    <Label fx:id="etiquetaMensaje"
+                           wrapText="true"/>
+
+                </VBox>
+
+            </VBox>
+        </content>
+
+    </ScrollPane>
 
 </VBox>

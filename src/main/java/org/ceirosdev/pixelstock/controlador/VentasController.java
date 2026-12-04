@@ -8,7 +8,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.cell.ComboBoxListCell;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.util.StringConverter;
 
@@ -55,6 +54,42 @@ public class VentasController {
   @FXML
   private Label etiquetaMensaje;
 
+  @FXML
+  private TextField campoNumeroTicket;
+
+  @FXML
+  private TableView<LineaVenta> tablaLineasTicket;
+
+  @FXML
+  private TableColumn<LineaVenta, String> columnaTicketSku;
+
+  @FXML
+  private TableColumn<LineaVenta, String> columnaTicketNombre;
+
+  @FXML
+  private TableColumn<LineaVenta, String> columnaTicketUnidades;
+
+  @FXML
+  private TableColumn<LineaVenta, String> columnaTicketDevueltas;
+
+  @FXML
+  private TableColumn<LineaVenta, String> columnaTicketPrecio;
+
+  @FXML
+  private TableColumn<LineaVenta, String> columnaTicketSubtotal;
+
+  @FXML
+  private Label etiquetaNumeroTicket;
+
+  @FXML
+  private Label etiquetaTotalOriginal;
+
+  @FXML
+  private Label etiquetaTotalReembolsado;
+
+  @FXML
+  private Label etiquetaTotalNeto;
+
   private ServicioVentas servicioVentas;
 
   private final ObservableList<LineaVenta> lineasBorrador =
@@ -68,6 +103,7 @@ public class VentasController {
     configurarTabla();
     tablaBorrador.setItems(lineasBorrador);
     configurarSelectorProductos();
+    configurarTablaTicket();
     actualizarTotal();
   }
 
@@ -128,6 +164,40 @@ public class VentasController {
     );
 
     columnaSubtotal.setCellValueFactory(datos ->
+        new ReadOnlyStringWrapper(
+            formatoEuro.format(datos.getValue().getSubtotal())
+        )
+    );
+  }
+
+  private void configurarTablaTicket() {
+    columnaTicketSku.setCellValueFactory(datos ->
+        new ReadOnlyStringWrapper(datos.getValue().getSku())
+    );
+
+    columnaTicketNombre.setCellValueFactory(datos ->
+        new ReadOnlyStringWrapper(datos.getValue().getNombre())
+    );
+
+    columnaTicketUnidades.setCellValueFactory(datos ->
+        new ReadOnlyStringWrapper(
+            String.valueOf(datos.getValue().getUnidades())
+        )
+    );
+
+    columnaTicketDevueltas.setCellValueFactory(datos ->
+        new ReadOnlyStringWrapper(
+            String.valueOf(datos.getValue().getUnidadesDevueltas())
+        )
+    );
+
+    columnaTicketPrecio.setCellValueFactory(datos ->
+        new ReadOnlyStringWrapper(
+            formatoEuro.format(datos.getValue().getPrecioUnitario())
+        )
+    );
+
+    columnaTicketSubtotal.setCellValueFactory(datos ->
         new ReadOnlyStringWrapper(
             formatoEuro.format(datos.getValue().getSubtotal())
         )
@@ -268,5 +338,53 @@ public class VentasController {
     }
 
     etiquetaTotal.setText(formatoEuro.format(total));
+  }
+
+  @FXML
+  private void consultarTicket() {
+    if (servicioVentas == null) {
+      etiquetaMensaje.setText(
+          "El servicio de ventas no está disponible."
+      );
+      return;
+    }
+
+    try {
+      String numero = campoNumeroTicket.getText();
+
+      Ticket ticket = servicioVentas.buscarTicket(numero);
+
+      tablaLineasTicket.setItems(
+          FXCollections.observableArrayList(ticket.getLineas())
+      );
+
+      etiquetaNumeroTicket.setText(
+          "Ticket: " + ticket.getNumero()
+      );
+
+      etiquetaTotalOriginal.setText(
+          formatoEuro.format(ticket.getTotalOriginal())
+      );
+
+      etiquetaTotalReembolsado.setText(
+          formatoEuro.format(ticket.getTotalReembolsado())
+      );
+
+      etiquetaTotalNeto.setText(
+          formatoEuro.format(ticket.getTotalNeto())
+      );
+
+      etiquetaMensaje.setText("Ticket consultado correctamente.");
+
+    } catch (IllegalArgumentException e) {
+      tablaLineasTicket.getItems().clear();
+
+      etiquetaNumeroTicket.setText("Ticket: —");
+      etiquetaTotalOriginal.setText("—");
+      etiquetaTotalReembolsado.setText("—");
+      etiquetaTotalNeto.setText("—");
+
+      etiquetaMensaje.setText(e.getMessage());
+    }
   }
 }
