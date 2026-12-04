@@ -72,4 +72,11 @@ public class ServicioInventario {
             movimiento.getSku().equalsIgnoreCase(skuBuscado))
         .toList();
   }
+
+  /**
+   * Devuelve todos los movimientos registrados.
+   */
+  public List<Movimiento> listarMovimientos() {
+    return List.copyOf(tienda.getMovimientos());
+  }
 }

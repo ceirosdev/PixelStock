@@ -1,14 +1,14 @@
-
 package org.ceirosdev.pixelstock.controlador;
 
-import javafx.collections.FXCollections;
-import javafx.scene.control.Label;
-import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.Pagination;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Region;
 
 import org.ceirosdev.pixelstock.modelo.movimiento.Movimiento;
 import org.ceirosdev.pixelstock.servicio.ServicioInventario;
@@ -17,6 +17,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class MovimientosController {
+
+  private static final int MOVIMIENTOS_POR_PAGINA = 5;
+
+  private static final DateTimeFormatter FORMATO_FECHA =
+      DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
   @FXML
   private TextField campoSku;
@@ -42,14 +47,17 @@ public class MovimientosController {
   @FXML
   private TableColumn<Movimiento, String> columnaTicket;
 
+  @FXML
+  private Pagination paginacionMovimientos;
+
   private ServicioInventario servicioInventario;
 
-  private static final DateTimeFormatter FORMATO_FECHA =
-      DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+  private List<Movimiento> movimientosActuales = List.of();
 
   @FXML
   private void initialize() {
     configurarTabla();
+    configurarPaginacion();
 
     tablaMovimientos.setPlaceholder(
         new Label("No hay movimientos para mostrar.")
@@ -105,6 +113,49 @@ public class MovimientosController {
     });
   }
 
+  private void configurarPaginacion() {
+
+    paginacionMovimientos.setPageFactory(numeroPagina -> {
+      mostrarPagina(numeroPagina);
+      return new Region();
+    });
+
+    actualizarPaginacion();
+  }
+
+
+  private void actualizarPaginacion() {
+
+    int numeroPaginas = (int) Math.ceil(
+        (double) movimientosActuales.size()
+            / MOVIMIENTOS_POR_PAGINA
+    );
+
+    paginacionMovimientos.setPageCount(
+        Math.max(1, numeroPaginas)
+    );
+
+    paginacionMovimientos.setCurrentPageIndex(0);
+
+    // Cargar explícitamente los movimientos de la primera página.
+    mostrarPagina(0);
+  }
+
+
+  private void mostrarPagina(int numeroPagina) {
+
+    int inicio = numeroPagina * MOVIMIENTOS_POR_PAGINA;
+
+    int fin = Math.min(
+        inicio + MOVIMIENTOS_POR_PAGINA,
+        movimientosActuales.size()
+    );
+
+    tablaMovimientos.getItems().setAll(
+        movimientosActuales.subList(inicio, fin)
+    );
+  }
+
   @FXML
   private void consultarMovimientos() {
 
@@ -118,28 +169,28 @@ public class MovimientosController {
     try {
       String sku = campoSku.getText();
 
-      List<Movimiento> movimientos =
+      movimientosActuales =
           servicioInventario.listarMovimientosPorSku(sku);
 
-      tablaMovimientos.setItems(
-          FXCollections.observableArrayList(movimientos)
-      );
+      actualizarPaginacion();
 
-      if (movimientos.isEmpty()) {
+      if (movimientosActuales.isEmpty()) {
         etiquetaMensaje.setText(
             "No se encontraron movimientos para ese SKU."
         );
       } else {
         etiquetaMensaje.setText(
             "Se han encontrado "
-                + movimientos.size()
+                + movimientosActuales.size()
                 + " movimientos."
         );
       }
 
     } catch (IllegalArgumentException e) {
+      movimientosActuales = List.of();
+      actualizarPaginacion();
+
       etiquetaMensaje.setText(e.getMessage());
-      tablaMovimientos.getItems().clear();
     }
   }
 }

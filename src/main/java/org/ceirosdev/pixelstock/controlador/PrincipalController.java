@@ -138,6 +138,14 @@ public class PrincipalController {
               new ServicioInventario(tienda)
           );
         }
+        case "inicio-view.fxml" -> {
+          InicioController controlador = loader.getController();
+
+          controlador.setServicios(
+              new ServicioInventario(tienda),
+              new ServicioVentas(tienda)
+          );
+        }
         default -> {
           // Esta vista no necesita conectar ningún servicio.
         }

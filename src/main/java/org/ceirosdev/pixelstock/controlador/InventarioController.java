@@ -1,12 +1,13 @@
-
 package org.ceirosdev.pixelstock.controlador;
 
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.Pagination;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Region;
 
 import org.ceirosdev.pixelstock.modelo.producto.Accesorio;
 import org.ceirosdev.pixelstock.modelo.producto.CodigoDigital;
@@ -14,7 +15,12 @@ import org.ceirosdev.pixelstock.modelo.producto.Producto;
 import org.ceirosdev.pixelstock.modelo.producto.VideojuegoFisico;
 import org.ceirosdev.pixelstock.servicio.ServicioInventario;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class InventarioController {
+
+  private static final int PRODUCTOS_POR_PAGINA = 5;
 
   @FXML
   private TableView<Producto> tablaInventario;
@@ -38,6 +44,9 @@ public class InventarioController {
   private TableColumn<Producto, String> columnaUmbral;
 
   @FXML
+  private Pagination paginacionInventario;
+
+  @FXML
   private TextField campoUnidadesReposicion;
 
   @FXML
@@ -48,9 +57,24 @@ public class InventarioController {
 
   private ServicioInventario servicioInventario;
 
+  private List<Producto> productosActuales = new ArrayList<>();
+
+  private boolean mostrandoStockBajo;
+
   @FXML
   public void initialize() {
     configurarColumnas();
+
+    paginacionInventario.setPageFactory(numeroPagina -> {
+      mostrarPagina(numeroPagina);
+
+      Region paginaVacia = new Region();
+      paginaVacia.setMinHeight(0);
+      paginaVacia.setPrefHeight(0);
+      paginaVacia.setMaxHeight(0);
+
+      return paginaVacia;
+    });
   }
 
   public void setServicioInventario(
@@ -63,6 +87,7 @@ public class InventarioController {
     }
 
     this.servicioInventario = servicioInventario;
+    mostrandoStockBajo = false;
     actualizarTabla();
   }
 
@@ -158,7 +183,7 @@ public class InventarioController {
           unidades
       );
 
-      actualizarTabla();
+      actualizarDatosTabla();
 
       campoUnidadesReposicion.clear();
 
@@ -179,13 +204,16 @@ public class InventarioController {
   }
 
   public void actualizarTabla() {
+
     if (servicioInventario == null) {
       return;
     }
 
-    tablaInventario.getItems().setAll(
+    productosActuales = new ArrayList<>(
         servicioInventario.listarProductos()
     );
+
+    actualizarPaginacion();
 
     int cantidadStockBajo =
         servicioInventario.listarStockBajo().size();
@@ -195,29 +223,94 @@ public class InventarioController {
     );
   }
 
+  private void actualizarDatosTabla() {
+
+    if (mostrandoStockBajo) {
+      productosActuales = new ArrayList<>(
+          servicioInventario.listarStockBajo()
+      );
+    } else {
+      productosActuales = new ArrayList<>(
+          servicioInventario.listarProductos()
+      );
+    }
+
+    int cantidadStockBajo =
+        servicioInventario.listarStockBajo().size();
+
+    etiquetaStockBajo.setText(
+        "Productos con stock bajo: " + cantidadStockBajo
+    );
+
+    actualizarPaginacion();
+  }
+
+  private void actualizarPaginacion() {
+
+    int numeroPaginas = Math.max(
+        1,
+        (int) Math.ceil(
+            (double) productosActuales.size()
+                / PRODUCTOS_POR_PAGINA
+        )
+    );
+
+    paginacionInventario.setPageCount(numeroPaginas);
+    paginacionInventario.setCurrentPageIndex(0);
+
+    mostrarPagina(0);
+  }
+
+  private void mostrarPagina(int numeroPagina) {
+
+    int inicio = numeroPagina * PRODUCTOS_POR_PAGINA;
+
+    if (inicio >= productosActuales.size()) {
+      tablaInventario.getItems().clear();
+      return;
+    }
+
+    int fin = Math.min(
+        inicio + PRODUCTOS_POR_PAGINA,
+        productosActuales.size()
+    );
+
+    tablaInventario.getItems().setAll(
+        productosActuales.subList(inicio, fin)
+    );
+  }
+
   @FXML
   private void mostrarStockBajo() {
+
     if (servicioInventario == null) {
       return;
     }
 
-    var productosBajo = servicioInventario.listarStockBajo();
+    mostrandoStockBajo = true;
 
-    tablaInventario.getItems().setAll(productosBajo);
+    productosActuales = new ArrayList<>(
+        servicioInventario.listarStockBajo()
+    );
 
-    if (productosBajo.isEmpty()) {
+    actualizarPaginacion();
+
+    if (productosActuales.isEmpty()) {
       etiquetaMensajeReposicion.setText(
           "No hay productos con stock bajo."
       );
     } else {
       etiquetaMensajeReposicion.setText(
-          "Productos con stock bajo: " + productosBajo.size()
+          "Mostrando productos con stock bajo: "
+              + productosActuales.size()
       );
     }
   }
 
   @FXML
   private void mostrarTodos() {
+
+    mostrandoStockBajo = false;
     actualizarTabla();
     etiquetaMensajeReposicion.setText("");
   }

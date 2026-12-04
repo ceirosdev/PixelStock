@@ -8,6 +8,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/26"
       xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.ceirosdev.pixelstock.controlador.InicioController"
       styleClass="page-container">
 
     <ScrollPane fitToWidth="true"
@@ -26,6 +27,7 @@
                             left="15.0"/>
                 </padding>
 
+                <!-- Encabezado -->
                 <VBox spacing="5">
                     <Label text="Panel principal"
                            styleClass="page-title"/>
@@ -34,15 +36,20 @@
                            styleClass="page-subtitle"/>
                 </VBox>
 
+                <!-- Tarjetas de estadísticas -->
                 <HBox spacing="15">
 
                     <VBox spacing="10"
                           HBox.hgrow="ALWAYS"
                           styleClass="stat-card">
+
                         <Label text="PRODUCTOS"
                                styleClass="stat-label"/>
-                        <Label text="0"
+
+                        <Label fx:id="etiquetaNumeroProductos"
+                               text="0"
                                styleClass="stat-number"/>
+
                         <Label text="Productos registrados"
                                styleClass="stat-description"/>
                     </VBox>
@@ -50,10 +57,14 @@
                     <VBox spacing="10"
                           HBox.hgrow="ALWAYS"
                           styleClass="stat-card">
+
                         <Label text="STOCK BAJO"
                                styleClass="stat-label-warning"/>
-                        <Label text="0"
+
+                        <Label fx:id="etiquetaStockBajo"
+                               text="0"
                                styleClass="stat-number"/>
+
                         <Label text="Productos por revisar"
                                styleClass="stat-description"/>
                     </VBox>
@@ -61,23 +72,30 @@
                     <VBox spacing="10"
                           HBox.hgrow="ALWAYS"
                           styleClass="stat-card">
+
                         <Label text="VENTAS"
                                styleClass="stat-label-success"/>
-                        <Label text="0"
+
+                        <Label fx:id="etiquetaNumeroVentas"
+                               text="0"
                                styleClass="stat-number"/>
+
                         <Label text="Tickets registrados"
                                styleClass="stat-description"/>
                     </VBox>
 
                 </HBox>
 
+                <!-- Actividad reciente -->
                 <VBox spacing="15"
                       styleClass="activity-card">
+
                     <Label text="Actividad reciente"
                            styleClass="section-title"/>
 
-                    <Label text="Todavía no hay movimientos registrados."
-                           styleClass="stat-description"/>
+                    <VBox fx:id="listaActividadReciente"
+                          spacing="8"/>
+
                 </VBox>
 
             </VBox>
